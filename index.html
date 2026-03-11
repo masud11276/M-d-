@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>MASUD RAINBOW VIP</title>    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Rajdhani:wght@700&display=swap');
+        
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Rajdhani', sans-serif; }
+        
+        /* গেম ব্যাকগ্রাউন্ড */
+        .game-frame { position: absolute; inset: 0; z-index: 1; }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        /* রেইনবো এনিমেশন */
+        @keyframes rainbow-glow {
+            0% { border-color: #ff0000; box-shadow: 0 0 30px #ff0000; }
+            20% { border-color: #ff8000; box-shadow: 0 0 30px #ff8000; }
+            40% { border-color: #ffff00; box-shadow: 0 0 30px #ffff00; }
+            60% { border-color: #00ff00; box-shadow: 0 0 30px #00ff00; }
+            80% { border-color: #0000ff; box-shadow: 0 0 30px #0000ff; }
+            100% { border-color: #ff0000; box-shadow: 0 0 30px #ff0000; }
+        }
+
+        @keyframes text-rainbow {
+            0% { color: #ff0000; text-shadow: 0 0 15px #ff0000; }
+            33% { color: #00ff00; text-shadow: 0 0 15px #00ff00; }
+            66% { color: #0000ff; text-shadow: 0 0 15px #0000ff; }
+            100% { color: #ff0000; text-shadow: 0 0 15px #ff0000; }
+        }
+
+        /* মেইন ড্র্যাগ বক্স */
+        #dragBox { 
+            position: fixed; top: 180px; left: 30px; width: 150px; 
+            z-index: 99999; background: rgba(0, 0, 0, 0.98); 
+            border: 4px solid #ff0000; border-radius: 20px; 
+            padding: 15px; text-align: center; 
+            animation: rainbow-glow 4s infinite linear; 
+            touch-action: none; 
+            backdrop-filter: blur(10px);
+        }
+
+        .title { 
+            font-family: 'Orbitron', sans-serif; font-size: 11px; 
+            color: #fff; margin-bottom: 12px; letter-spacing: 2px; 
+            font-weight: bold; animation: text-rainbow 4s infinite linear;
+        }
+        
+        .input-style { 
+            width: 88%; background: #111; border: 2px solid #333; 
+            border-radius: 10px; color: #fff; padding: 10px 0; 
+            font-size: 12px; text-align: center; margin-bottom: 12px; 
+            outline: none;
+        }
+
+        .btn-style { 
+            width: 100%; background: #fff; color: #000; border: none; 
+            border-radius: 10px; padding: 10px 0; font-size: 11px; 
+            font-weight: bold; cursor: pointer; text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        /* রেজাল্ট বক্স */
+        .result-box { 
+            background: rgba(255, 255, 255, 0.05); 
+            border-radius: 15px; padding: 18px 0; 
+            margin: 12px 0; border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #signalText { 
+            font-family: 'Orbitron', sans-serif; font-size: 18px; 
+            font-weight: 900; display: block; margin-bottom: 8px;
+            animation: text-rainbow 3s infinite linear;
+        }
+
+        .timer-text { font-size: 14px; color: #fff; font-weight: bold; }
+        #timerVal { color: #fff; font-size: 16px; text-shadow: 0 0 10px #fff; }
+
+        .control-row { display: flex; gap: 6px; margin-top: 12px; }
+        .mini-btn { 
+            flex: 1; font-size: 9px; padding: 7px 0; background: #1a1a1a; 
+            color: #fff; border: 1px solid #444; border-radius: 8px; 
+        }
+        
+        #miniTrigger { 
+            position: fixed; top: 40%; left: 0; width: 45px; height: 45px; 
+            background: #000; border: 3px solid #ff0000; border-radius: 0 15px 15px 0; 
+            display: none; align-items: center; justify-content: center; 
+            z-index: 100000; color: #fff; cursor: pointer; 
+            animation: rainbow-glow 4s infinite linear;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-frame">
+        <iframe src="https://tkclub2.com/#/register?invitationCode=68361226752"></iframe>
+    </div>
+
+    <div id="dragBox">
+        <div class="title">MASUD VIP</div>
+        
+        <div id="loginUI">
+            <input type="password" id="passInput" class="input-style" placeholder="PASSWORD">
+            <button class="btn-style" onclick="attemptLogin()">LOGIN MOD</button>
+        </div>
+
+        <div id="dashUI" style="display: none;">
+            <div style="font-size: 10px; color: #aaa; margin-bottom: 5px;" id="clock">00:00:00</div>
+            <div class="result-box">
+                <span id="signalText">WAITING</span>
+                <div class="timer-text">TIME: <span id="timerVal">30</span>s</div>
+            </div>
+            <div class="control-row">
+                <button class="mini-btn" onclick="toggleView(false)">HIDE</button>
+                <button class="mini-btn" style="color:#ff3366;" onclick="location.reload()">EXIT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="miniTrigger" onclick="toggleView(true)">M</div>
+
+    <script>
+        function attemptLogin() {
+            const input = document.getElementById("passInput").value.trim();
+            if(input === "masud786") {
+                document.getElementById("loginUI").style.display = "none";
+                document.getElementById("dashUI").style.display = "block";
+                runEngine();
+            } else {
+                alert("WRONG PASSWORD!");
+            }
+        }
+
+        const box = document.getElementById("dragBox");
+        let isMoving = false, offsetX, offsetY;
+
+        box.addEventListener('touchstart', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+            isMoving = true;
+            offsetX = e.touches[0].clientX - box.offsetLeft;
+            offsetY = e.touches[0].clientY - box.offsetTop;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!isMoving) return;
+            box.style.left = (e.touches[0].clientX - offsetX) + "px";
+            box.style.top = (e.touches[0].clientY - offsetY) + "px";
+            e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('touchend', () => { isMoving = false; });
+
+        function toggleView(show) {
+            if (show) {
+                box.style.display = "block";
+                document.getElementById("miniTrigger").style.display = "none";
+            } else {
+                box.style.display = "none";
+                document.getElementById("miniTrigger").style.display = "flex";
+            }
+        }
+
+        function runEngine() {
+            // প্রতিটি সিগন্যালের জন্য মাত্র ২টি করে নাম্বার রাখা হয়েছে
+            const signals = [
+                { t: "BIG [7,9]" },
+                { t: "SMALL [0,2]" },
+                { t: "BIG [6,8]" },
+                { t: "SMALL [1,3]" },
+                { t: "BIG [5,9]" },
+                { t: "SMALL [4,0]" }
+            ];
+
+            function update() {
+                const now = new Date();
+                const ts = Math.floor(now.getTime() / 1000);
+                
+                const cycle = Math.floor(ts / 30);
+                const data = signals[cycle % signals.length];
+                
+                const sigEl = document.getElementById("signalText");
+                sigEl.innerText = data.t;
+                
+                const timeLeft = 30 - (ts % 30);
+                document.getElementById("timerVal").innerText = timeLeft;
+                document.getElementById("clock").innerText = now.toLocaleTimeString();
+            }
+            setInterval(update, 1000);
+            update();
+        }
+    </script>
+</body>
+  </html>
